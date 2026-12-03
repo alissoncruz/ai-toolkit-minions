@@ -1,0 +1,14 @@
+---
+description: Coordenadas e pastas do monólito AtendeAI
+alwaysApply: true
+---
+
+# AtendeAI
+
+Parent `com.atendeai:atendeai:0.1.0-SNAPSHOT`. Pacote `com.atendeai.<módulo>`.
+
+- Módulo em `modules/*` ou `apps/api`, com `<relativePath>../../pom.xml</relativePath>` no parent.
+- Módulo novo entra na lista `<modules>` do `pom.xml` da raiz.
+- Domínio não importa cliente de WhatsApp nem SDK de IA.
+- Skill `add-module` cria o módulo. Skill `add-use-case` cria porta, caso de uso e teste de domínio.
+- ADRs e mapa de módulos ficam neste repositório. Abra um arquivo só quando a tarefa mudar fronteira.

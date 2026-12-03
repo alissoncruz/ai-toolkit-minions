@@ -1,0 +1,14 @@
+---
+description: Prática de linguagem Kotlin
+globs: "**/*.kt,**/*.kts"
+alwaysApply: false
+---
+
+# Kotlin
+
+Siga o que o projeto já faz.
+
+- Não use `!!` para calar o compilador.
+- Não exponha coleção mutável na API pública se o projeto já evita.
+- Corrotina só se o projeto já usa.
+- Não acrescente framework por causa desta regra.

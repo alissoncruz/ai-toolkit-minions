@@ -1,0 +1,10 @@
+{
+  "name": "go",
+  "kind": "language",
+  "requires": [],
+  "commands": {
+    "test": "go test ./...",
+    "lint": "go vet ./...",
+    "build": "go build ./..."
+  }
+}

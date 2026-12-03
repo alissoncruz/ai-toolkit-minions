@@ -1,0 +1,15 @@
+---
+description: Como o agente trabalha em qualquer projeto
+alwaysApply: true
+---
+
+# Engenharia
+
+Cinco skills: `plan-feature`, `code`, `test`, `code-review`, `pull-request`. Use a que casa com o pedido.
+
+- Feature ou mudança de comportamento começa em `plan-feature`, com `Status: proposto`.
+- Tarefa simples faz direto, no próprio turno.
+- Menor diff que resolve o pedido. Sem refatoração de carona.
+- Leia o `AGENTS.md` do projeto e, se existir, o `knowledge/INDEX.md`, um arquivo por tarefa.
+- Verifique antes de dizer que acabou.
+- Comando de teste, lint e build sai do projeto ou dos packs em `.cursor/minions.json`.

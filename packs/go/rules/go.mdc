@@ -1,0 +1,14 @@
+---
+description: Prática de linguagem Go
+globs: "**/*.go"
+alwaysApply: false
+---
+
+# Go
+
+Siga o que o projeto já faz.
+
+- Formatação é gofmt.
+- Erro relevante não vai para `_`.
+- `context.Context` fica na posição que o código vizinho já usa.
+- Não acrescente framework por causa desta regra.

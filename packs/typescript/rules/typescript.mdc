@@ -1,0 +1,16 @@
+---
+description: Prática de TypeScript e JavaScript
+globs: "**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.mjs,**/*.cjs"
+alwaysApply: false
+---
+
+# TypeScript e JavaScript
+
+Siga o que o projeto já faz. Este pack cobre TypeScript e JavaScript.
+
+- Um gerenciador, o do lockfile. O `pack.json` grava `npm`. Se existir `pnpm-lock.yaml`, troque o executável por `pnpm`. Se existir `yarn.lock`, troque por `yarn`.
+- Rode lint e build só quando o `package.json` tiver esse script.
+- Não afrouxe `strict` para compilar.
+- Não use `any` para calar erro se o projeto já proíbe.
+- Siga o sistema de módulo que o projeto já usa.
+- Não acrescente framework por causa desta regra.

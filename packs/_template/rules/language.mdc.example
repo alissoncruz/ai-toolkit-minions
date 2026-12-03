@@ -1,0 +1,12 @@
+---
+description: Prática da linguagem, uma linha
+globs: "**/*.example"
+alwaysApply: false
+---
+
+# Linguagem
+
+Siga o que o projeto já faz.
+
+- Uma invariante curta.
+- Não acrescente framework por causa desta regra.

@@ -2,7 +2,7 @@
 
 Data: 2026-12-03
 Repositório: toolkit
-Status: proposto
+Status: aceito
 
 ## Objetivo
 
@@ -10,9 +10,9 @@ O ai-toolkit-minions deixa de ser o contexto Cursor só do Atende e passa a ser 
 
 ## Fora de escopo
 
-Este arquivo não implementa a mudança. O código só começa noutro chat, depois que a pessoa gravar `Status: aceito`.
+O dono autorizou `Status: aceito` e respondeu as três perguntas com o padrão recomendado.
 
-Não edita o repositório `atende-ai-assistente`. Não implementa o plano `plans/2026-11-27-skill-api-swagger.md` e não apaga os planos já gravados. Não publica plugin nem marketplace do Cursor. Não muda a lista de modelos caros do gancho. Não faz o gancho rodar teste, formatador ou linter. Não copia `features.log`, `plans/` nem `AGENTS.md` para o projeto de destino. O agente não troca este status para `aceito`.
+Não edita o repositório `atende-ai-assistente`. Não implementa o plano `plans/2026-11-27-skill-api-swagger.md` e não apaga os planos já gravados. Não publica plugin nem marketplace do Cursor. Não muda a lista de modelos caros do gancho. Não faz o gancho rodar teste, formatador ou linter. Não copia `features.log`, `plans/` nem `AGENTS.md` para o projeto de destino.
 
 Não cria, nesta entrega, pack de gradle, spring, react, django, fastapi, nest, rust, dotnet, php, ruby, swift, nem pack de linter isolado. Não cria pack `javascript` separado. Não detecta arquitetura hexagonal nem o pack `atende` a partir de arquivos.
 
@@ -257,7 +257,7 @@ O guia mora em `packs/_template/README.md` e não é um pack. Os passos do guia:
 
 - Sync sem pack não contém `java.mdc`, `maven.mdc`, `add-module` nem `com.atendeai`.
 - `--pack java --pack maven` copia essas duas regras e os dois `pack.json`, e não copia `atende`.
-- `--pack java-hexagonal` sem `java` sai com erro e não escreve.
+- `--pack java-hexagonal` aplica `java` e `java-hexagonal` por causa de `requires`, e não copia `maven` nem `atende`.
 - `--pack atende` aplica `java`, `maven`, `java-hexagonal` e `atende`, e o destino contém `com.atendeai`.
 - O pack `maven` sincronizado não contém `com.atendeai`.
 - `--detect` num fixture com `pom.xml` e um `.java` imprime `java` e `maven` e não cria manifesto.
@@ -308,11 +308,11 @@ Um pack fino pode destoar do estilo do projeto. A primeira frase de cada regra d
 
 ## Perguntas em aberto
 
-1. O portão `Status: aceito` deve mesmo valer para todo projeto sincronizado? O padrão recomendado é sim, igual hoje, com a mesma isenção de tarefa simples. Se a resposta for não, o núcleo só oferece a skill `plan-feature` quando a pessoa pedir plano, e a regra deixa de bloquear código.
-2. Os ids das skills ficam em inglês, como acima? O padrão recomendado é sim, com `code-review` no lugar de `review`. Se a resposta for português, os ids passam a `planejar`, `codificar`, `testar`, `revisar` e `pull-request`, e a skill de plano muda de nome em relação à regra atual.
-3. O específico do Atende fica num pack `atende` que puxa `java`, `maven` e `java-hexagonal`? O padrão recomendado é sim, para um projeto hexagonal genérico não herdar `com.atendeai`. Se a resposta for não, coordenada, pastas e as skills `add-module` e `add-use-case` continuam dentro de `java-hexagonal`, e o comando do Atende volta a ser `--pack java-hexagonal`.
+Respondidas pelo dono em 2026-12-03, as três no padrão recomendado.
 
-Sem resposta, a implementação segue o padrão recomendado nas três.
+1. O portão `Status: aceito` vale em todo projeto sincronizado, com a isenção de tarefa simples.
+2. Os ids ficam em inglês: `plan-feature`, `code`, `test`, `code-review`, `pull-request`.
+3. O específico do Atende fica no pack `atende`, separado de `java-hexagonal` e `maven`.
 
 ## Log
 
