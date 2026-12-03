@@ -79,7 +79,7 @@ def decide(mode: str, payload: dict) -> dict:
                 "user_message": (
                     "Tarefa simples não usa modelo caro "
                     f"({model}). Refaça no turno atual ou com {CHEAP_MODEL}. "
-                    "Para fronteira entre módulos ou bug sem causa óbvia, "
+                    "Para mudança que cruza fronteira do sistema ou bug sem causa óbvia, "
                     "marque a tarefa com a linha 'complexidade: alta'."
                 ),
             }

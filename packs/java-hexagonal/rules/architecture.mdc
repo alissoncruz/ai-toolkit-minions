@@ -1,0 +1,15 @@
+---
+description: Monólito modular hexagonal, sem framework no domínio
+alwaysApply: true
+---
+
+# Arquitetura hexagonal
+
+Siga o pacote raiz que o projeto já usa. As pastas são `domain`, `application` e `adapters`.
+
+- Dependência: adapters → application → domain.
+- Domínio não importa framework, HTTP, persistência nem SDK externo.
+- Caso de uso fica na application e depende de portas.
+- Adapter traduz o mundo externo e não contém regra de negócio.
+- Módulo não acessa repositório de outro módulo. Chamada síncrona é porta. Fato já ocorrido é evento de domínio.
+- Teste de domínio não sobe o framework.

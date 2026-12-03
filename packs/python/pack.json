@@ -1,0 +1,10 @@
+{
+  "name": "python",
+  "kind": "language",
+  "requires": [],
+  "commands": {
+    "test": "pytest",
+    "lint": null,
+    "build": null
+  }
+}

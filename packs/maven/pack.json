@@ -1,0 +1,10 @@
+{
+  "name": "maven",
+  "kind": "layer",
+  "requires": [],
+  "commands": {
+    "test": "mvn -B -ntp test",
+    "lint": null,
+    "build": "mvn -B -ntp -DskipTests package"
+  }
+}

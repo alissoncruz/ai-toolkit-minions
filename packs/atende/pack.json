@@ -1,0 +1,10 @@
+{
+  "name": "atende",
+  "kind": "layer",
+  "requires": ["java", "maven", "java-hexagonal"],
+  "commands": {
+    "test": null,
+    "lint": null,
+    "build": null
+  }
+}

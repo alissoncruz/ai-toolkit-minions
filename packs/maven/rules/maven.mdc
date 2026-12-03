@@ -1,0 +1,14 @@
+---
+description: POM pai, relativePath e versão gerida
+globs: "**/pom.xml"
+alwaysApply: false
+---
+
+# Maven
+
+Siga o que o projeto já faz.
+
+- Módulo novo entra no `<modules>` do POM pai.
+- `relativePath` aponta para o POM pai que já existe.
+- Versão sai do `dependencyManagement` ou do parent quando já estiver gerida.
+- Não grave coordenada de um produto específico neste pack.

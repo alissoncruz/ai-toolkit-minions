@@ -1,0 +1,14 @@
+---
+description: Prática de linguagem Python
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python
+
+Siga o que o projeto já faz.
+
+- Não use `except` nu.
+- Hint de tipo em função pública se o projeto já anota.
+- Dependência entra no arquivo que o projeto já usa, não num instalador solto.
+- Teste segue o estilo do arquivo de teste vizinho.

@@ -1,0 +1,10 @@
+{
+  "name": "language-id",
+  "kind": "language",
+  "requires": [],
+  "commands": {
+    "test": null,
+    "lint": null,
+    "build": null
+  }
+}

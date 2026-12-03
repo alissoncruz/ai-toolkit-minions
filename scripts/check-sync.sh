@@ -1,18 +1,13 @@
 #!/usr/bin/env bash
-# Fail when a product .cursor copy drifts from this toolkit.
+# Fail when a project .cursor copy drifts from this toolkit and its chosen packs.
 set -euo pipefail
 
-SOURCE="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONDONTWRITEBYTECODE=1
 
 if [[ $# -ne 1 ]]; then
-  echo "uso: scripts/check-sync.sh <raiz-do-produto>" >&2
+  echo "uso: scripts/check-sync.sh <raiz>" >&2
   exit 1
 fi
 
-DEST="$(cd "$1" && pwd)"
-
-diff -ru "$SOURCE/.cursor/rules" "$DEST/.cursor/rules"
-diff -ru "$SOURCE/.cursor/skills" "$DEST/.cursor/skills"
-diff -ru "$SOURCE/.cursor/hooks" "$DEST/.cursor/hooks"
-diff -u "$SOURCE/.cursor/hooks.json" "$DEST/.cursor/hooks.json"
-echo "cursor copy matches toolkit"
+exec python3 "$ROOT/scripts/minions_sync.py" check "$@"

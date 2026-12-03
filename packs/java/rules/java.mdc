@@ -1,0 +1,15 @@
+---
+description: Prática de linguagem Java
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Java
+
+Siga o que o projeto já faz.
+
+- Use a versão de Java que o build já declara.
+- Não engula exceção.
+- Feche recurso com try-with-resources.
+- Teste de lógica pura não sobe container.
+- Não acrescente framework por causa desta regra.
