@@ -2,7 +2,7 @@
 
 Data: 2026-12-04
 Repositório: toolkit
-Status: proposto
+Status: aceito
 
 ## Objetivo
 
@@ -226,9 +226,11 @@ O gancho não roda se o workspace não for confiável. O README já diz isso par
 
 ## Perguntas em aberto
 
-1. No pull request já enviado, o agente comenta e grava sozinho o commit que troca o segredo por variável de ambiente. Se a preferência for só avisar e esperar um "pode remover", diga antes de aceitar.
-2. Projeto sem cofre e sem leitura de ambiente no código vizinho usa variável de ambiente e não ganha SDK. Se houver um cofre obrigatório, nomeie-o.
-3. O workflow entra neste toolkit. Nos outros repositórios o sync só deixa o template e a skill pergunta antes de ativar. Se algum projeto, inclusive o Atende, deve receber o workflow nesta entrega, nomeie-o. Sem resposta, nenhum outro repositório é sincronizado.
+Respondidas pelo dono em 2026-12-04, as três no padrão recomendado.
+
+1. No pull request já enviado, o agente comenta e grava sozinho o commit que troca o segredo por variável de ambiente.
+2. Sem cofre nomeado. A troca é variável de ambiente, sem SDK novo.
+3. O workflow entra só neste toolkit. Outro repositório recebe o template, e a skill pergunta antes de ativar.
 
 ## Log
 

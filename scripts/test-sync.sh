@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SYNC="$ROOT/scripts/sync-into-project.sh"
 CHECK="$ROOT/scripts/check-sync.sh"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+trap 'rm -rf "$TMP" "$ROOT/packs/secretfixture"' EXIT
 
 fail() {
   echo "FAIL: $*" >&2
@@ -58,8 +58,14 @@ need_file "$CORE/.cursor/rules/engineering.mdc"
 need_file "$CORE/.cursor/skills/plan-feature/SKILL.md"
 need_file "$CORE/.cursor/skills/code/SKILL.md"
 need_file "$CORE/.cursor/hooks/model-cost-guard.py"
+need_file "$CORE/.cursor/hooks/secret-scan.py"
+need_file "$CORE/.cursor/hooks/secret-rules.toml"
+need_file "$CORE/.cursor/hooks/secret-scan-git.sh"
+need_file "$CORE/.cursor/skills/secret-scan/SKILL.md"
 need_file "$CORE/.cursor/hooks.json"
 need_file "$CORE/.cursor/templates/PLAN.md"
+need_file "$CORE/.cursor/templates/secret-scan.yml"
+no_file "$CORE/.github/workflows/secret-scan.yml"
 need_file "$CORE/.cursor/minions.json"
 no_file "$CORE/.cursor/rules/java.mdc"
 no_file "$CORE/.cursor/rules/maven.mdc"
@@ -79,6 +85,7 @@ PY="$TMP/python"
 run_ok "$PY" --pack python
 need_file "$PY/.cursor/rules/python.mdc"
 need_file "$PY/.cursor/packs/python/pack.json"
+no_file "$PY/.cursor/packs/python/secret-rules.toml"
 no_file "$PY/.cursor/rules/java.mdc"
 need_out "$PY/.cursor/packs/python/pack.json" "pytest"
 need_out "$PY.out" "pedido: python"
@@ -249,6 +256,35 @@ need_out "$TMP/template.err" "pack desconhecido: _template"
 no_file "$TMP/template/.cursor/minions.json"
 run_fail "$TMP/apply-only" --apply
 need_out "$TMP/apply-only.err" "--apply só vale junto com --detect"
+
+echo "ok: pack com secret-rules"
+FIX="$ROOT/packs/secretfixture"
+rm -rf "$FIX"
+mkdir -p "$FIX"
+cat >"$FIX/pack.json" <<'EOF'
+{
+  "name": "secretfixture",
+  "kind": "language",
+  "requires": [],
+  "commands": {"test": null, "lint": null, "build": null}
+}
+EOF
+cat >"$FIX/secret-rules.toml" <<'EOF'
+[[rules]]
+id = "fixture-marker"
+description = "marcador de teste"
+service = ""
+regex = "FIXTUREMARKER_[A-Z]{8}"
+EOF
+SR="$TMP/secret-rules"
+run_ok "$SR" --pack secretfixture
+need_file "$SR/.cursor/hooks/secret-scan.py"
+need_file "$SR/.cursor/templates/secret-scan.yml"
+need_file "$SR/.cursor/packs/secretfixture/secret-rules.toml"
+need_out "$SR/.cursor/packs/secretfixture/secret-rules.toml" "fixture-marker"
+no_file "$SR/.github/workflows/secret-scan.yml"
+"$CHECK" "$SR" >/dev/null
+rm -rf "$FIX"
 
 echo "ok: núcleo do toolkit sem termo de stack"
 HITS="$(grep -R -n -E -e 'atendeai' -e 'Atende' -e 'pom\.xml' -e 'pytest' -e 'go test' -e 'npm test' \

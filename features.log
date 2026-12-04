@@ -1,2 +1,3 @@
 2026-11-27 log-feature — Cada feature entregue grava uma linha neste log.
 2026-12-03 toolkit-generico — O toolkit passa a servir qualquer projeto: núcleo genérico, cinco skills e packs de linguagem que a pessoa escolhe.
+2026-12-04 secret-scan — O agente e o CI barram segredo commitado, avisam no pull request e tiram o valor do código; a credencial continua exposta até ser revogada.
