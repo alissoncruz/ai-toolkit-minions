@@ -5,7 +5,7 @@ description: Use quando a pessoa pedir para abrir, atualizar ou descrever um pul
 
 # Pull request
 
-1. Um assunto por pull request quando der para separar.
+1. Um assunto por pull request quando der para separar. Antes de abrir ou atualizar, rode `python3 .cursor/hooks/secret-scan.py --range <base>...<head>`. Achado: siga a skill `secret-scan` e copie para Riscos.
 2. Título no imperativo, dizendo o que muda para quem lê.
 3. Corpo com: por que, o que muda, como testar, riscos, e o plano em `plans/` se houver. Se o repositório tiver template, preencha as seções dele.
 4. "Como testar" usa o comando que o projeto documenta. Se o projeto não nomear, use o comando `test` resolvido na ordem abaixo.

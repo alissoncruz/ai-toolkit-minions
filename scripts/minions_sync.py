@@ -120,12 +120,19 @@ def core_files() -> dict[str, Path]:
     if not plan.is_file():
         fail("núcleo sem templates/PLAN.md")
     files["templates/PLAN.md"] = plan
+    secret_scan = ROOT / "templates" / "secret-scan.yml"
+    if not secret_scan.is_file():
+        fail("núcleo sem templates/secret-scan.yml")
+    files["templates/secret-scan.yml"] = secret_scan
     return files
 
 
 def pack_files(name: str) -> dict[str, Path]:
     base = pack_dir(name)
     files: dict[str, Path] = {f"packs/{name}/pack.json": base / "pack.json"}
+    secret_rules = base / "secret-rules.toml"
+    if secret_rules.is_file():
+        files[f"packs/{name}/secret-rules.toml"] = secret_rules
     for path in iter_files(base / "rules"):
         files[f"rules/{path.relative_to(base / 'rules').as_posix()}"] = path
     for path in iter_files(base / "skills"):
@@ -281,9 +288,10 @@ def copy_map(dest_cursor: Path, mapping: dict[str, Path]) -> None:
         target = dest_cursor / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
-    hook = dest_cursor / "hooks" / "model-cost-guard.py"
-    if hook.is_file():
-        hook.chmod(hook.stat().st_mode | 0o111)
+    for name in ("model-cost-guard.py", "secret-scan.py", "secret-scan-git.sh"):
+        hook = dest_cursor / "hooks" / name
+        if hook.is_file():
+            hook.chmod(hook.stat().st_mode | 0o111)
 
 
 def sync_command(args: argparse.Namespace) -> None:

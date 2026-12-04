@@ -2,7 +2,7 @@
 
 Este repositório é o contexto de IA do Cursor para qualquer projeto de software. Não é a aplicação.
 
-- Edite regras, skills, packs e o gancho de modelo aqui.
+- Edite regras, skills, packs e os ganchos de modelo e de segredo aqui.
 - O núcleo é genérico. A linguagem fica em `packs/` e só entra no projeto que a pessoa escolhe.
 - Rode `scripts/sync-into-project.sh <raiz>` para publicar o núcleo. Acrescente `--pack <nome>` para cada linguagem ou camada.
 - Leia `knowledge/INDEX.md` e abra só o arquivo da tarefa.

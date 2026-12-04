@@ -2,17 +2,17 @@
 
 Contexto de IA do Cursor para qualquer projeto de software. Este repositório não é a aplicação.
 
-Quem abre esta pasta no Cursor recebe o núcleo: três regras sempre ligadas, cinco skills e o gancho que barra modelo caro em tarefa sem marcador. Linguagem, build e arquitetura ficam em packs e só entram no projeto que a pessoa escolhe.
+Quem abre esta pasta no Cursor recebe o núcleo: três regras sempre ligadas, seis skills e os ganchos que barram modelo caro em tarefa sem marcador e segredo na escrita, no commit e no push. Linguagem, build e arquitetura ficam em packs e só entram no projeto que a pessoa escolhe.
 
 ## Usar no Cursor
 
 1. Clone o repositório e abra a pasta no Cursor: **File → Open Folder**.
-2. Aceite o workspace como confiável. Sem isso, o gancho que barra modelo caro em tarefa simples não roda.
+2. Aceite o workspace como confiável. Sem isso, os ganchos não rodam.
 3. Abra um chat novo do Agent. Um chat antigo não carrega regras que acabaram de entrar.
 4. Confira em **Cursor Settings → Rules** as regras do projeto: `engineering`, `plan-before-feature` e `token-economy`, sempre ligadas. Regra de linguagem não aparece aqui, porque os packs ficam fora de `.cursor/`.
 5. No dia a dia, escolha **Composer** ou **Grok** no seletor do chat. Tarefa simples (typo, um arquivo, formatação, texto curto) fica nesse chat, sem subagente.
 6. Antes de uma feature ou mudança de comportamento, o agente usa a skill `plan-feature`, grava o plano em `plans/` com `Status: proposto` e para. O código só começa num chat seguinte, depois que você trocar essa linha para `Status: aceito`. O agente não aceita o plano. Na entrega, uma linha entra no fim de [`features.log`](features.log). Typo, rename e ajuste de um arquivo não passam por plano.
-7. As outras skills entram pelo pedido: `code`, `test`, `code-review` e `pull-request`. Também dá para chamá-las com `/`.
+7. As outras skills entram pelo pedido: `code`, `test`, `code-review`, `pull-request` e `secret-scan`. Também dá para chamá-las com `/`.
 
 O mapa do que ler em cada tarefa está em [`knowledge/INDEX.md`](knowledge/INDEX.md). O agente deve abrir um arquivo por vez.
 
@@ -63,7 +63,7 @@ As skills `code`, `test` e `pull-request` não citam um runner. A ordem é: o co
 
 | Caminho | Para que serve |
 | --- | --- |
-| `.cursor/rules/engineering.mdc` | Menor diff, cinco skills, verificar antes de concluir. Entra em todo chat. |
+| `.cursor/rules/engineering.mdc` | Menor diff, seis skills, verificar antes de concluir. Entra em todo chat. |
 | `.cursor/rules/plan-before-feature.mdc` | Feature nova começa pelo plano. Entra em todo chat. |
 | `.cursor/rules/token-economy.mdc` | Tarefa simples não usa modelo caro nem subagente. Entra em todo chat. |
 | `.cursor/skills/plan-feature` | Escreve o plano em `plans/` e não implementa. |
@@ -71,12 +71,31 @@ As skills `code`, `test` e `pull-request` não citam um runner. A ordem é: o co
 | `.cursor/skills/test` | Escreve e roda o teste com o comando resolvido. |
 | `.cursor/skills/code-review` | Revisão por gravidade, sem reescrever. |
 | `.cursor/skills/pull-request` | Abre ou descreve o pull request. |
+| `.cursor/skills/secret-scan` | Avisa segredo commitado, tira o valor do código e pede a rotação. |
 | `.cursor/hooks/model-cost-guard.py` | Troca ou recusa subagente em modelo caro quando a tarefa não tem marcador. |
+| `.cursor/hooks/secret-scan.py` | Recusa escrita, commit e push quando o conteúdo parece segredo. |
 | `packs/` | Linguagem e camada, aplicadas só no sync. |
 | `features.log` | Uma linha por feature entregue. Não entra na cópia do sync. |
 | `knowledge/INDEX.md` | Onde buscar cada documento deste toolkit. |
 
 Modelo caro, para o gancho: slug com `opus`, `fable` ou `gpt-5`; slug com `xhigh`, `max` ou `fast`; Sonnet em `high`. Uma tarefa difícil só usa esses modelos se o texto dela tiver, numa linha sozinha, `complexidade: alta` (mudança que cruza fronteira do sistema ou bug sem causa óbvia) ou `modelo-pedido` (a pessoa pediu o modelo pelo nome).
+
+## Segredo
+
+O gancho `secret-scan` recusa escrita, `git commit` e `git push` quando o conteúdo parece token, chave, senha ou connection string. A skill `secret-scan` avisa, tira o valor do código e pede a rotação. Apagar o valor não invalida a credencial: ela continua no histórico até ser revogada.
+
+O workflow `.github/workflows/secret-scan.yml` roda neste repositório. O sync copia o mesmo arquivo para `.cursor/templates/secret-scan.yml` do projeto e não liga o check. A skill pergunta antes de copiar o template para `.github/workflows/`.
+
+Quem quiser o pre-commit local chama `.cursor/hooks/secret-scan-git.sh` a partir do próprio `.git/hooks/pre-commit`. O sync não instala esse hook.
+
+Histórico inteiro, só quando a pessoa pedir:
+
+```bash
+python3 .cursor/hooks/secret-scan.py --all
+gitleaks detect --source . --redact
+```
+
+O check do pull request olha só os commits daquele intervalo. Falso positivo fica em `.secret-scan-allow` (impressão digital) ou na linha, com `gitleaks:allow`, depois que a pessoa confirmar. Um pack pode somar regras em `secret-rules.toml`. Os packs atuais não trazem esse arquivo.
 
 ## Alterar o contexto
 

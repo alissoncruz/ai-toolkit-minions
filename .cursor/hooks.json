@@ -5,6 +5,25 @@
       {
         "command": "python3 .cursor/hooks/model-cost-guard.py pre-tool",
         "matcher": "Task"
+      },
+      {
+        "command": "python3 .cursor/hooks/secret-scan.py pre-tool",
+        "matcher": "Write|StrReplace|EditNotebook",
+        "failClosed": true,
+        "timeout": 10
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "python3 .cursor/hooks/secret-scan.py before-shell",
+        "matcher": "git",
+        "failClosed": true,
+        "timeout": 20
+      },
+      {
+        "command": "python3 .cursor/hooks/secret-scan.py before-shell",
+        "failClosed": false,
+        "timeout": 10
       }
     ],
     "subagentStart": [
